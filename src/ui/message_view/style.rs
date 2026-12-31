@@ -65,7 +65,8 @@ pub(super) fn reader_style_css(
         ));
     }
     if style.colors {
-        let fg = if dark { "#e6e6e6" } else { "#1a1a1a" };
+        let stock = if dark { "#e6e6e6" } else { "#1a1a1a" };
+        let fg = crate::desktop::theme::tokens(dark).map_or(stock, |t| t.foreground);
         css.push_str(&format!(
             "{scope},{all}{{color:{fg} !important;-webkit-text-fill-color:{fg} !important;\
              background-color:transparent !important;background-image:none !important;\

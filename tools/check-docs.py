@@ -33,6 +33,7 @@ README_MAX_LINES = 180
 TOP_LEVEL_MD = {
     "README.md",
     "CHANGELOG.md",
+    "AGENTS.md",  # the agent context file (Steelbore Standard §5.7)
 }
 
 # The files every Spacecraft Software project has at its top level.

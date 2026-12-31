@@ -204,7 +204,8 @@ impl MessageView {
         let scheme = if dark { "dark" } else { "light" };
         // The ⋯ actions toggle: plain white in dark mode — the inherited text
         // color reads too pale there.
-        let toggle_color = if dark { "#ffffff" } else { "inherit" };
+        let stock = if dark { "#ffffff" } else { "inherit" };
+        let toggle_color = crate::desktop::theme::tokens(dark).map_or(stock, |t| t.foreground);
         // Paint the wrapper and the (still-loading) iframes in the theme color so
         // there's no white flash before each message's content renders.
         let (bg, deep, chrome) = grounds(dark);

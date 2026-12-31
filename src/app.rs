@@ -187,7 +187,7 @@ use contacts::start_contacts_sync;
 use diagnostics::start_heap_trim;
 use palette::palette_key;
 use read_history::HistoryStep;
-use theme::{apply_app_theme, follow_motion_setting};
+use theme::follow_motion_setting;
 use window::{exit_now, install_window_actions, save_window_geometry};
 use workers::watch_system_events;
 
@@ -1047,8 +1047,6 @@ impl SimpleComponent for AppModel {
         model.push_settings_to_children();
         model.arm_auto_fetch(&sender);
 
-        // The app-wide theme choice must be in force before the first frame.
-        apply_app_theme(model.app_theme);
         crate::desktop::text_scale::apply(model.text_scale);
         follow_motion_setting();
         let reader_tag_btn = model.reader_tag_btn.clone();
