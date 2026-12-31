@@ -49,16 +49,6 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "AGPL-3.0-or-later AND MIT"
 
-# Colors from the T3 Code theme library.
-[[annotations]]
-path = "src/desktop/theme_palettes.rs"
-precedence = "closest"
-SPDX-FileCopyrightText = [
-  "2026 Hyprlab and the Hylki contributors",
-  "2026 T3 Tools Inc.",
-]
-SPDX-License-Identifier = "AGPL-3.0-or-later AND MIT"
-
 # Noto Emoji.
 [[annotations]]
 path = [
@@ -167,21 +157,60 @@ precedence = "closest"
 SPDX-FileCopyrightText = "2026 Hyprlab and the Hylki contributors"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
-# From the GNOME icon-development-kit, as CHANGELOG.md or the file itself says.
+# Icons released under CC0, as the file itself or CHANGELOG.md says, wherever they were copied from.
 [[annotations]]
 path = [
-  "data/icons/hicolor/symbolic/actions/mail-inbox-symbolic.svg",
-  "resources/icons/scalable/actions/mail-inbox-symbolic.svg",
   "data/icons/hicolor/symbolic/actions/mail-archive-symbolic.svg",
-  "resources/icons/scalable/actions/mail-archive-symbolic.svg",
-  "data/icons/hicolor/symbolic/actions/verified-checkmark-symbolic.svg",
-  "resources/icons/scalable/actions/verified-checkmark-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/mail-inbox-symbolic.svg",
   "data/icons/hicolor/symbolic/actions/puzzle-piece-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/verified-checkmark-symbolic.svg",
+  "resources/icons/scalable/actions/adw-adaptive-preview-symbolic.svg",
+  "resources/icons/scalable/actions/adw-application-exit-symbolic.svg",
+  "resources/icons/scalable/actions/adw-avatar-default-symbolic.svg",
+  "resources/icons/scalable/actions/adw-entry-apply-symbolic.svg",
+  "resources/icons/scalable/actions/adw-entry-edit-symbolic.svg",
+  "resources/icons/scalable/actions/adw-expander-arrow-symbolic.svg",
+  "resources/icons/scalable/actions/adw-external-link-symbolic.svg",
+  "resources/icons/scalable/actions/adw-mail-send-symbolic.svg",
+  "resources/icons/scalable/actions/adw-rotate-acw-symbolic.svg",
+  "resources/icons/scalable/actions/adw-rotate-cw-symbolic.svg",
+  "resources/icons/scalable/actions/adw-screenshot-symbolic.svg",
+  "resources/icons/scalable/actions/adw-sidebar-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-counter-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-icon-missing-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-new-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-overflow-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-unpin-symbolic.svg",
+  "resources/icons/scalable/actions/caps-lock-symbolic.svg",
+  "resources/icons/scalable/actions/function-linear-symbolic.svg",
+  "resources/icons/scalable/actions/info-outline-symbolic.svg",
+  "resources/icons/scalable/actions/mail-archive-symbolic.svg",
+  "resources/icons/scalable/actions/mail-inbox-symbolic.svg",
+  "resources/icons/scalable/actions/orientation-portrait-inverse-symbolic.svg",
+  "resources/icons/scalable/actions/orientation-portrait-symbolic.svg",
+  "resources/icons/scalable/actions/process-working-symbolic.svg",
   "resources/icons/scalable/actions/puzzle-piece-symbolic.svg",
+  "resources/icons/scalable/actions/switch-off-symbolic.svg",
+  "resources/icons/scalable/actions/switch-on-symbolic.svg",
+  "resources/icons/scalable/actions/verified-checkmark-symbolic.svg",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "Jakub Steiner and the GNOME Design Team"
 SPDX-License-Identifier = "CC0-1.0"
+
+# Hylki's app icon, drawn on GNOME's icon template, which the file credits.
+[[annotations]]
+path = [
+  "data/icons/src/default.svg",
+  "data/icons/hicolor/scalable/apps/co.hyprlab.Hylki.svg",
+  "resources/icons/scalable/apps/co.hyprlab.Hylki.svg",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2026 Hyprlab and the Hylki contributors",
+  "The GNOME Design Team",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND CC-BY-SA-4.0"
 
 # GTK's Wayland protocol description.
 [[annotations]]

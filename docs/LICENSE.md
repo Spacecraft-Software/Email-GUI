@@ -20,7 +20,10 @@ The symbolic icons in `resources/icons/` are bundled unmodified, except Hylki's 
   few others from [GTK](https://gitlab.gnome.org/GNOME/gtk), both LGPL-2.1-or-later;
 - `mail-inbox`, `mail-archive`, `verified-checkmark` and `puzzle-piece` come from GNOME's
   [icon-development-kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit), under CC0;
+- a file that names CC0 as its own license is recorded that way, whichever project it came with;
 - the rest are recorded as Hylki's own, for want of another source.
+
+The app icon was drawn on GNOME's icon template (CC BY-SA 4.0).
 
 `resources/protocols/gtk-shell.xml` also comes from GTK.
 
