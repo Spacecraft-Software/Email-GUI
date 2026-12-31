@@ -133,6 +133,10 @@ impl MessageView {
         // A theme change can move the grounds without flipping `dark` (a
         // different GTK theme variant, say) — the document must follow.
         self.theme_grounds(dark).hash(&mut h);
+        // Two palettes can share their grounds and differ in the rest.
+        crate::desktop::theme::tokens(dark)
+            .map(|theme| theme.slug)
+            .hash(&mut h);
         self.remote_allowed.hash(&mut h);
         self.reader_style.hash(&mut h);
         self.reader_mode.hash(&mut h);

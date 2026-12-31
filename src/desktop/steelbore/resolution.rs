@@ -156,8 +156,9 @@ impl Declared {
                 Declaration::default()
             })
         };
-        let user = declaration(user_file());
-        let system = declaration(Some(SYSTEM_FILE.into()));
+        let sandboxed = set("FLATPAK_ID").is_some();
+        let user = declaration(user_file(sandboxed, set));
+        let system = declaration(Some(system_file(sandboxed)));
         Self {
             user,
             environment: set("SPACECRAFT_THEME"),
@@ -175,16 +176,17 @@ impl Declared {
         let read = reading_of(slug);
         let (base, named) = read.unwrap_or((default_family(), Variant::PLAIN));
 
-        // The system declares a palette for everyone; only the user pins a variant.
-        let pins = source != Source::System;
-        let overlay = if pins && read.is_none() {
+        // The system declares a palette for everyone; only the user pins a variant. The theme
+        // without colors is no variant of a palette, so anyone can name it.
+        let colorless = read.is_none();
+        let overlay = if colorless {
             Overlay::Pinned(Variant::PLAIN)
-        } else if pins && named != Variant::PLAIN {
+        } else if source != Source::System && named != Variant::PLAIN {
             Overlay::Pinned(named)
         } else {
             self.overlay(request.high_contrast)
         };
-        if overlay == Overlay::NoColor || (pins && read.is_none()) {
+        if overlay == Overlay::NoColor || colorless {
             return Resolved {
                 light: MONO,
                 dark: MONO,
@@ -258,29 +260,26 @@ impl Declared {
         (DEFAULT, Source::Default)
     }
 
-    /// The palette declared for a dark desktop, or for a light one.
+    /// The palette declared for a dark desktop, or for a light one, by the strongest source that
+    /// names a fitting one.
     fn member(&self, dark: bool, warnings: &mut Vec<String>) -> Option<&'static Family> {
-        let (key, slug) = if dark {
-            (
-                "dark",
-                self.user.dark.as_ref().or(self.system.dark.as_ref()),
-            )
+        let (key, slugs) = if dark {
+            ("dark", [&self.user.dark, &self.system.dark])
         } else {
-            (
-                "light",
-                self.user.light.as_ref().or(self.system.light.as_ref()),
-            )
+            ("light", [&self.user.light, &self.system.light])
         };
-        let slug = slug?;
-        let found = reading_of(slug)
-            .map(|(base, _)| base)
-            .filter(|base| base.dark == dark);
-        if found.is_none() {
+        for slug in slugs.into_iter().flatten() {
+            let found = reading_of(slug)
+                .map(|(base, _)| base)
+                .filter(|base| base.dark == dark);
+            if found.is_some() {
+                return found;
+            }
             warnings.push(format!(
                 "{slug:?} is not a {key} theme, declared as the {key} one"
             ));
         }
-        found
+        None
     }
 
     /// The strongest reason there is for a variant.
@@ -397,10 +396,22 @@ fn set(name: &str) -> Option<String> {
     env::var(name).ok().filter(|value| !value.is_empty())
 }
 
-/// Where the user's declaration would be.
-fn user_file() -> Option<PathBuf> {
-    // Inside Flatpak, XDG_CONFIG_HOME is the app's own; the host's is named separately.
-    let configured = set("HOST_XDG_CONFIG_HOME").or_else(|| set("XDG_CONFIG_HOME"));
+/// Where the system's declaration would be. Inside Flatpak that is the host's, which can only be
+/// seen when the user grants the app `host-etc`.
+fn system_file(sandboxed: bool) -> PathBuf {
+    let host = if sandboxed { "/run/host" } else { "" };
+    format!("{host}{SYSTEM_FILE}").into()
+}
+
+/// Where the user's declaration would be, going by the variables `set` gives.
+fn user_file(sandboxed: bool, set: impl Fn(&str) -> Option<String>) -> Option<PathBuf> {
+    // Inside Flatpak, XDG_CONFIG_HOME is the app's own. The host's has another name, and is only
+    // there when the host sets it.
+    let configured = set(if sandboxed {
+        "HOST_XDG_CONFIG_HOME"
+    } else {
+        "XDG_CONFIG_HOME"
+    });
     let directory = configured
         .map(PathBuf::from)
         .filter(|path| path.is_absolute())
@@ -555,6 +566,53 @@ mod tests {
 
         assert_eq!(resolved.light, "tokyonight-light");
         assert_eq!(resolved.warnings.len(), 1);
+    }
+
+    #[test]
+    fn a_mistaken_member_gives_way_to_the_systems() {
+        let mut declared = Declared::default();
+        declared.user.light = Some("missing".to_owned());
+        declared.system.light = Some("steelbore-navywhite".to_owned());
+
+        let resolved = declared.resolve(Request::default());
+
+        assert_eq!(resolved.light, "steelbore-navywhite");
+        assert_eq!(resolved.warnings.len(), 1);
+    }
+
+    #[test]
+    fn the_system_can_declare_the_desktops_own_colors() {
+        let declared = Declared {
+            system: active(MONO),
+            ..Declared::default()
+        };
+        let resolved = declared.resolve(Request::default());
+        assert_eq!((resolved.light, resolved.dark), (MONO, MONO));
+        assert_eq!(resolved.source, Source::System);
+    }
+
+    #[test]
+    fn a_sandboxed_app_reads_the_hosts_declarations() {
+        let of = |sandboxed, vars: &[(&str, &str)]| {
+            user_file(sandboxed, |name| {
+                let found = vars.iter().find(|(key, _)| *key == name);
+                found.map(|(_, value)| (*value).to_owned())
+            })
+        };
+        let own = ("XDG_CONFIG_HOME", "/h/.var/app/x/config");
+        let host = ("HOST_XDG_CONFIG_HOME", "/h/conf");
+        let home = ("HOME", "/h");
+        let at = |directory: &str| Some(Path::new(directory).join(USER_FILE));
+
+        assert_eq!(of(true, &[own, home]), at("/h/.config"));
+        assert_eq!(of(true, &[own, home, host]), at("/h/conf"));
+        assert_eq!(of(false, &[own, home]), at("/h/.var/app/x/config"));
+        assert_eq!(of(false, &[home]), at("/h/.config"));
+        assert_eq!(system_file(false), Path::new(SYSTEM_FILE));
+        assert_eq!(
+            system_file(true),
+            Path::new("/run/host/etc/steelbore/theme.toml")
+        );
     }
 
     #[test]

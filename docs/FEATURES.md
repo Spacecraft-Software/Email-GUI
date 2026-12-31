@@ -218,8 +218,9 @@ The full list. The [README](../README.md) carries a shorter one.
   version, or the desktop's own colors. **Automatic**, the default, follows the
   theme declared in `~/.config/steelbore/theme.toml`, `SPACECRAFT_THEME` or
   `/etc/steelbore/theme.toml`, in that order, and Steelbore Modern without one.
-  High contrast, color-vision deficiency and `NO_COLOR` each select a variant
-  of the same palette.
+  High contrast and color-vision deficiency each select a variant of the same
+  palette, and `NO_COLOR` the desktop's own colors. The Flatpak sees the file
+  in `/etc` only when given the `host-etc` permission.
 - **Focus Mode:** Ctrl+Shift+F folds the toolbars, sidebar and list down to
   what you are reading, and puts it back afterwards. All of it is set on its
   own page in Settings.
