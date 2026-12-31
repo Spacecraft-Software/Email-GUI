@@ -4,29 +4,7 @@
 
 use adw::prelude::*;
 
-use crate::config;
-
-/// Force (or release) the app-wide color scheme per the appearance
-/// preference — the whole chrome, not just message content, which has its own
-/// setting.
-pub(super) fn apply_app_theme(theme: config::AppTheme) {
-    let scheme = if WIZARD_HOLDS_LIGHT.load(std::sync::atomic::Ordering::Relaxed) {
-        adw::ColorScheme::ForceLight
-    } else {
-        match theme {
-            config::AppTheme::System => adw::ColorScheme::Default,
-            config::AppTheme::Light => adw::ColorScheme::ForceLight,
-            config::AppTheme::Dark => adw::ColorScheme::ForceDark,
-        }
-    };
-    adw::StyleManager::default().set_color_scheme(scheme);
-}
-
-/// Set while the welcome wizard is open. Its blue ground is designed for the
-/// light scheme only, and libadwaita has no per-window scheme, so the whole
-/// app is held light until the wizard closes.
-pub(super) static WIZARD_HOLDS_LIGHT: std::sync::atomic::AtomicBool =
-    std::sync::atomic::AtomicBool::new(false);
+use crate::desktop::theme;
 
 /// Styles that branch on the color scheme, which static CSS cannot do: a
 /// dedicated provider (above the static stylesheet's priority) carries the
@@ -34,9 +12,6 @@ pub(super) static WIZARD_HOLDS_LIGHT: std::sync::atomic::AtomicBool =
 ///
 /// - The message list's selection pill: the alpha that reads right on dark is
 ///   heavy on a light ground, so light mode runs 25% lighter.
-/// - The remote-content banner's shield: amber on dark, a deeper orange on
-///   light where amber washes out.
-/// - The Refresh button while offline (#442): orange, a step deeper on light.
 /// - The attachment type icons' palette step (#651).
 /// - The account rail's marker of the item on screen: the text color on
 ///   dark, the desktop's accent on light, where the dark text color reads
@@ -68,9 +43,6 @@ pub(super) fn install_scheme_css(window: &impl IsA<gtk::Widget>) {
         // The conversation chip goes back to its grey pill there, and a tag
         // keeps the text color picked for its fill: the white chip and the
         // window's text color left the count white on white.
-        let shield = if dark { "#ffca28" } else { "#ff7800" };
-        // GNOME's orange: its lighter step on dark, its deeper one on light.
-        let offline = if dark { "#ffa348" } else { "#e66100" };
         let marker = if dark { "currentColor" } else { "@accent_bg_color" };
         // The compose surface sits on the reader's deeper page ground — the
         // same shade the threaded cards float on, as the theme defines it.
@@ -94,8 +66,6 @@ pub(super) fn install_scheme_css(window: &impl IsA<gtk::Widget>) {
                color: @window_fg_color; }}\
              .message-list:not(:focus-within):not(:backdrop) > row:selected .row-hover-actions button:not(.star-active) {{ \
                color: @window_fg_color; }}\
-             .remote-alert image {{ color: {shield}; }}\
-             .refresh-offline {{ color: {offline}; }}\
              .rail-edge-marker {{ background-color: {marker}; }}\
              .inline-compose-surface, .compose-pane {{ background-color: {page}; }}\
              .reader-split > separator {{ background-color: {page}; }}\
@@ -105,14 +75,19 @@ pub(super) fn install_scheme_css(window: &impl IsA<gtk::Widget>) {
     };
     let style = adw::StyleManager::default();
     apply(&provider, style.is_dark());
-    // A theme change moves the same colors without any scheme flip, so the
-    // provider has to be reloadable on demand as well (AppMsg::Pref(PrefOutput::SetTheme)).
-    SCHEME_REFRESH.with(|slot| {
+    // A theme change moves the same colors without any scheme flip. The colors
+    // are read a main-loop pass later, as on a flip below.
+    theme::connect_changed({
         let provider = provider.clone();
         let apply = apply.clone();
-        *slot.borrow_mut() = Some(Box::new(move || {
-            apply(&provider, adw::StyleManager::default().is_dark());
-        }));
+        move || {
+            let provider = provider.clone();
+            let apply = apply.clone();
+            gtk::glib::idle_add_local_once(move || {
+                apply(&provider, adw::StyleManager::default().is_dark());
+            });
+            true
+        }
     });
     style.connect_dark_notify(move |sm| {
         // The theme's named colors are re-resolved after this signal, not
@@ -124,23 +99,6 @@ pub(super) fn install_scheme_css(window: &impl IsA<gtk::Widget>) {
         let apply = apply.clone();
         gtk::glib::idle_add_local_once(move || apply(&provider, dark));
     });
-}
-
-/// Re-read the theme's colors into the scheme-dependent CSS, for a change
-/// that moves them without flipping the color scheme.
-pub(super) fn refresh_scheme_css() {
-    SCHEME_REFRESH.with(|slot| {
-        if let Some(refresh) = slot.borrow().as_ref() {
-            refresh();
-        }
-    });
-}
-
-thread_local! {
-    /// Reloads the scheme-dependent provider with the colors the live theme
-    /// answers with now (see [`install_scheme_css`]).
-    static SCHEME_REFRESH: std::cell::RefCell<Option<Box<dyn Fn()>>> =
-        const { std::cell::RefCell::new(None) };
 }
 
 /// GNOME Shell turns animations off in every app while a remote desktop

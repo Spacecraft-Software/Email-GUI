@@ -87,6 +87,12 @@ fn stylesheet(dark: bool, accent: &str) -> String {
     } else {
         ("light", "#1a1a1a", "#5c5c5c")
     };
+    let theme = crate::desktop::theme::tokens(dark).map(|t| t.foreground);
+    let fg = theme.unwrap_or(fg);
+    let muted = theme.map_or_else(
+        || muted.to_string(),
+        |own| format!("color-mix(in srgb,{own} 80%,transparent)"),
+    );
     const RULE: &str = "rgba(128,128,128,0.35)";
     const SOFT: &str = "rgba(128,128,128,0.12)";
     format!(

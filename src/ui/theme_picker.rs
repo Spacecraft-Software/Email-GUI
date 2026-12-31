@@ -15,7 +15,8 @@ use std::rc::Rc;
 
 use gtk::prelude::*;
 
-use crate::desktop::theme::{self, Palette};
+use crate::desktop::steelbore::{Tokens, MONO};
+use crate::desktop::theme;
 use crate::i18n::i18n;
 
 /// The thumbnail window's size, in points.
@@ -103,24 +104,18 @@ pub(crate) fn gallery(selected: &str, on_pick: Rc<dyn Fn(&str)>) -> gtk::FlowBox
     grid.set_halign(gtk::Align::Fill);
     grid.set_hexpand(true);
 
-    // The stock look leads: it is the default, and it is what a theme is
-    // being chosen against.
-    let mut cards = vec![(
-        theme::SYSTEM_ID.to_string(),
-        i18n("System"),
-        SYSTEM_LIGHT,
-        SYSTEM_DARK,
-    )];
-    cards.extend(theme::catalog().iter().map(|t| {
-        (
-            t.id.to_string(),
-            // Theme names are names, not prose: they read the same in
-            // every language.
-            t.label.to_string(),
-            mini(&t.light),
-            mini(&t.dark),
-        )
+    // The declared theme leads: it is the default. The desktop's own colors
+    // come last.
+    let (light, dark) =
+        theme::automatic_pair().map_or((SYSTEM_LIGHT, SYSTEM_DARK), |(l, d)| (mini(l), mini(d)));
+    let mut cards = vec![(theme::SYSTEM_ID, i18n("Automatic"), light, dark)];
+    cards.extend(theme::CARDS.iter().filter_map(|card| {
+        let (light, dark) = card.pair()?;
+        // Theme names are names, not prose: they read the same in every
+        // language.
+        Some((card.id, card.label.to_string(), mini(light), mini(dark)))
     }));
+    cards.push((MONO, i18n("System"), SYSTEM_LIGHT, SYSTEM_DARK));
 
     let mut to_select = None;
     for (id, label, light, dark) in cards {
@@ -141,7 +136,7 @@ pub(crate) fn gallery(selected: &str, on_pick: Rc<dyn Fn(&str)>) -> gtk::FlowBox
 
         let child = gtk::FlowBoxChild::new();
         child.set_child(Some(&cell));
-        child.set_widget_name(&id);
+        child.set_widget_name(id);
         grid.append(&child);
         if id == selected {
             to_select = Some(child);
@@ -168,18 +163,18 @@ pub(crate) fn gallery(selected: &str, on_pick: Rc<dyn Fn(&str)>) -> gtk::FlowBox
 }
 
 /// A palette's surfaces in the roles the thumbnail paints — the same
-/// mapping `theme::css` hands libadwaita, so the thumbnail is the window
+/// mapping `Tokens::css` hands libadwaita, so the thumbnail is the window
 /// in miniature.
-fn mini(p: &Palette) -> Mini {
+fn mini(p: &Tokens) -> Mini {
     Mini {
-        window: p.chrome,
-        header: p.toolbar,
-        sidebar: p.sidebar,
-        view: p.surface,
-        card: p.surface_raised,
+        window: p.background,
+        header: p.surface,
+        sidebar: p.surface_alt,
+        view: p.background,
+        card: p.surface_alt,
         border: p.border,
         accent: Some(p.accent),
-        accent_fg: p.accent_foreground,
+        accent_fg: p.on(p.accent),
     }
 }
 

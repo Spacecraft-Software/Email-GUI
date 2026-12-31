@@ -53,7 +53,7 @@ both feature rich and beautiful ([the manifesto](docs/MANIFESTO.md)).
   stored as server keywords where the server supports them.
 - Optional Gmail-style single-key shortcuts
   ([the full list](docs/KEYBOARD_SHORTCUTS.md)).
-- An adaptive three-pane layout, five colour themes, Focus Mode, light and dark
+- An adaptive three-pane layout, the Steelbore color themes, Focus Mode, light and dark
   styles that follow the system, and an option to keep running in the
   background.
 

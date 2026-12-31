@@ -35,11 +35,11 @@ sounds from [GNOME Settings](https://gitlab.gnome.org/GNOME/gnome-control-center
 
 ## Appearance themes
 
-The appearance themes (Rose, Forest, Tidal, Earth and Midnight) are the theme
-library from [T3 Code](https://github.com/pingdotgg/t3code) (MIT, © 2026 T3
-Tools Inc.), converted to sRGB, renamed, and mapped onto libadwaita's colour
-roles by `tools/gen-themes.py`. Hylki is not affiliated with or endorsed by
-T3 Tools.
+The appearance themes are the Steelbore palette family (GPL-3.0-or-later,
+© 2026 Mohamed Hammad), read from the `steelbore-color-palette` skill in
+[Construct](https://github.com/Spacecraft-Software/Construct) by
+`tools/gen-themes.py` and mapped onto libadwaita's color roles in
+`src/desktop/steelbore.rs`.
 
 ## SQLCipher
 

@@ -299,7 +299,7 @@ impl MessageView {
             &self.no_autoread,
             &self.frame_heights,
             &self.selected_cards,
-            &self.accent_hex(),
+            &self.accent_hex(dark),
             !self.remote_allowed,
             dark,
             self.always_show_recipients,

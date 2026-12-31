@@ -328,7 +328,7 @@ impl MessageView {
                     self.shown_body(m)
                 };
                 let doc = if self.reader_mode {
-                    crate::mail::reader::render(body, false, &self.accent_hex())
+                    crate::mail::reader::render(body, false, &self.accent_hex(false))
                 } else {
                     body_html(body)
                 };
@@ -349,7 +349,7 @@ impl MessageView {
                 let scope = format!(".{}", print_block_class(n));
                 let doc = inject_reader_style(
                     &doc,
-                    &reader_style_css(style, false, &self.accent_hex(), &scope),
+                    &reader_style_css(style, false, &self.accent_hex(false), &scope),
                 );
                 let head = if attached {
                     print_header_html(Some(m))

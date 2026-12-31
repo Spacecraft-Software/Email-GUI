@@ -413,6 +413,18 @@ impl FtypeColor {
             light,
         }
     }
+
+    /// The Steelbore palette's color for the kind, when one is on. The icon's
+    /// shape tells the kinds apart; the palette has fewer colors than kinds.
+    pub(crate) fn themed(&self, dark: bool) -> Option<&'static str> {
+        let theme = crate::desktop::theme::tokens(dark)?;
+        Some(match self.kind {
+            "sheet" => theme.success,
+            "slides" => theme.warning,
+            "archive" | "audio" | "video" => theme.structure,
+            _ => theme.accent_text(),
+        })
+    }
 }
 
 /// The `.ftype-*` tints for the app's scheme provider, which reloads on a
@@ -422,9 +434,13 @@ impl FtypeColor {
 pub(crate) fn ftype_css(dark: bool) -> String {
     let shade = if dark { 1 } else { 5 };
     let mut css = String::new();
-    for FtypeColor { kind, hue, .. } in FTYPE_PALETTE {
+    for one in FTYPE_PALETTE {
+        let FtypeColor { kind, hue, .. } = one;
+        let color = one
+            .themed(dark)
+            .map_or_else(|| format!("var(--{hue}-{shade})"), str::to_string);
         css.push_str(&format!(
-            ".ftype-{kind} {{ color: var(--{hue}-{shade}); }}\
+            ".ftype-{kind} {{ color: {color}; }}\
              .gallery-lightbox .ftype-{kind} {{ color: var(--{hue}-1); }}"
         ));
     }

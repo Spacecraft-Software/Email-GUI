@@ -214,9 +214,12 @@ The full list. The [README](../README.md) carries a shorter one.
   Linux phone under Phosh, the sidebar becomes a drawer and the list and a
   message take the screen in turn. See
   [On a phone](DOCUMENTATION.md#on-a-phone).
-- **Appearance themes:** five palettes (Rose, Forest, Tidal, Earth and
-  Midnight), each with its own light and dark version, or the stock GNOME
-  colours.
+- **Appearance themes:** the Steelbore palettes, each with a light and a dark
+  version, or the desktop's own colors. **Automatic**, the default, follows the
+  theme declared in `~/.config/steelbore/theme.toml`, `SPACECRAFT_THEME` or
+  `/etc/steelbore/theme.toml`, in that order, and Steelbore Modern without one.
+  High contrast, color-vision deficiency and `NO_COLOR` each select a variant
+  of the same palette.
 - **Focus Mode:** Ctrl+Shift+F folds the toolbars, sidebar and list down to
   what you are reading, and puts it back afterwards. All of it is set on its
   own page in Settings.
