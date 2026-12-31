@@ -31,13 +31,13 @@ GTK 4, libadwaita, WebKitGTK 6.0, and poppler-glib development files must be ins
 - The license is AGPL-3.0-or-later and cannot be changed. Keep upstream notices.
 - With pimdir, Neverest is the only writer of the store. This app reads it and queues changes.
 
-## Upstream fixes: monthly review
+## Upstream fixes: review three times a week
 
 This repository is a hard fork of <https://github.com/hyprlab/hylki>. Upstream changes
 are never merged wholesale, and nothing is sent upstream without the maintainer's
 authorization (Steelbore Standard §6.4).
 
-Review upstream once a month:
+Review upstream three times a week, on Monday, Wednesday and Friday:
 
 1. Fetch it: `git fetch --no-tags https://github.com/hyprlab/hylki main`.
 2. List what is new since the last reviewed commit below:
@@ -50,4 +50,4 @@ Review upstream once a month:
 5. In the same pull request, update the two lines below, even when nothing was picked.
 
 - Last reviewed commit: `c143033e2c7f97fec4fbc14cc90352cc38545e12` (upstream 2026-12-31)
-- Last review date: 2026-12-31 (fork point; next review due 2027-01-31)
+- Last review date: 2026-12-31 (fork point; next review due 2027-01-01)
