@@ -156,28 +156,31 @@ path = [
   "resources/icons/scalable/actions/hylki-tasks-symbolic.svg",
   "resources/icons/scalable/actions/layers-symbolic.svg",
   "resources/icons/scalable/actions/loupe-with-arrow-symbolic.svg",
-  "resources/icons/scalable/actions/mail-archive-symbolic.svg",
-  "resources/icons/scalable/actions/mail-inbox-symbolic.svg",
   "resources/icons/scalable/actions/markdown-symbolic.svg",
   "resources/icons/scalable/actions/open-book-symbolic.svg",
   "resources/icons/scalable/actions/signature-symbolic.svg",
   "resources/icons/scalable/actions/tag-outline-symbolic.svg",
   "resources/icons/scalable/actions/tag-symbolic.svg",
   "resources/icons/scalable/actions/translate-symbolic.svg",
-  "resources/icons/scalable/actions/verified-checkmark-symbolic.svg",
 ]
 precedence = "closest"
 SPDX-FileCopyrightText = "2026 Hyprlab and the Hylki contributors"
 SPDX-License-Identifier = "AGPL-3.0-or-later"
 
-# From the GNOME icon-development-kit, as the file itself says.
+# From the GNOME icon-development-kit, as CHANGELOG.md or the file itself says.
 [[annotations]]
 path = [
+  "data/icons/hicolor/symbolic/actions/mail-inbox-symbolic.svg",
+  "resources/icons/scalable/actions/mail-inbox-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/mail-archive-symbolic.svg",
+  "resources/icons/scalable/actions/mail-archive-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/verified-checkmark-symbolic.svg",
+  "resources/icons/scalable/actions/verified-checkmark-symbolic.svg",
   "data/icons/hicolor/symbolic/actions/puzzle-piece-symbolic.svg",
   "resources/icons/scalable/actions/puzzle-piece-symbolic.svg",
 ]
 precedence = "closest"
-SPDX-FileCopyrightText = "Jakub Steiner"
+SPDX-FileCopyrightText = "Jakub Steiner and the GNOME Design Team"
 SPDX-License-Identifier = "CC0-1.0"
 
 # GTK's Wayland protocol description.

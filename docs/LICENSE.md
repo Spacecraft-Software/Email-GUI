@@ -18,9 +18,9 @@ The symbolic icons in `resources/icons/` are bundled unmodified, except Hylki's 
   under the LGPL 3.0 or, at your option, CC BY-SA 3.0;
 - those named `adw-*` come from [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita), and a
   few others from [GTK](https://gitlab.gnome.org/GNOME/gtk), both LGPL-2.1-or-later;
-- `puzzle-piece` comes from GNOME's
+- `mail-inbox`, `mail-archive`, `verified-checkmark` and `puzzle-piece` come from GNOME's
   [icon-development-kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit), under CC0;
-- the rest are Hylki's own.
+- the rest are recorded as Hylki's own, for want of another source.
 
 `resources/protocols/gtk-shell.xml` also comes from GTK.
 
