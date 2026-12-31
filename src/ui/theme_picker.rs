@@ -173,8 +173,8 @@ fn mini(p: &Tokens) -> Mini {
         view: p.background,
         card: p.surface_alt,
         border: p.border,
-        accent: Some(p.accent),
-        accent_fg: p.on(p.accent),
+        accent: Some(p.accent_fill()),
+        accent_fg: p.on(p.accent_fill()),
     }
 }
 
