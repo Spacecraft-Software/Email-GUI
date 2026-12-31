@@ -1,0 +1,6 @@
+These files are logos: trademarks of the companies and projects they stand for.
+
+They are here only to identify those services, and are used under their owners'
+brand guidelines. They are not covered by this project's license, and nothing in
+this repository gives permission to use them. Ask the owner of the mark. Each
+mark's owner and source are listed in data/brands/README.md.
