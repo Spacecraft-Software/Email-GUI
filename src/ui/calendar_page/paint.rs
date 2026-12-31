@@ -88,7 +88,12 @@ impl Theme {
         let fg = Rgba::from(widget.as_ref().color());
         let style = adw::StyleManager::default();
         let dark = style.is_dark();
-        let accent = Rgba::from(style.accent_color_rgba());
+        let theme = crate::desktop::theme::tokens(dark);
+        let accent = theme.map_or_else(
+            || Rgba::from(style.accent_color_rgba()),
+            |t| Rgba::hex(t.accent_fill()),
+        );
+        let stock_fg = if accent.luminance() > 0.6 { BLACK } else { WHITE };
         Theme {
             fg,
             dim: fg.with_alpha(0.55),
@@ -96,7 +101,7 @@ impl Theme {
             line: fg.with_alpha(if dark { 0.12 } else { 0.10 }),
             shade: fg.with_alpha(if dark { 0.035 } else { 0.03 }),
             accent,
-            accent_fg: if accent.luminance() > 0.6 { BLACK } else { WHITE },
+            accent_fg: theme.map_or(stock_fg, |t| Rgba::hex(t.on(t.accent_fill()))),
             dark,
         }
     }

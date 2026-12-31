@@ -69,7 +69,7 @@ fn install_globals(root: &adw::ApplicationWindow) -> config::PrivacyFile {
     // the theme's colors back, and both listen for the light/dark flip
     // that swaps a theme's two palettes — GTK runs those handlers in
     // connection order, so the palette has to be in place first.
-    crate::desktop::theme::install(&config::load_theme());
+    crate::desktop::theme::install(&config::load_theme(), prefs.app_theme);
     install_scheme_css(root);
     crate::desktop::fractional_edges::install();
     // Before any web view loads: a font fallback WebKit needed under

@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Steelbore palettes.** Settings → Appearance → Theme now offers the eleven
+  Steelbore palettes, each with its light and dark version, in place of
+  Midnight, Tidal, Rose, Earth and Forest. **Automatic** follows the theme the
+  system or you declare for Spacecraft Software apps; **System** keeps the
+  desktop's own colors. High-contrast and color-vision variants are used when
+  asked for. A theme from the old list falls back to Automatic. The welcome
+  wizard, the notification bar, warnings and the console wear the theme too.
 - **Zoom meetings for calendar events** (#898, asked for by johanneskoester).
   With a Zoom account connected in Settings → Calendars → Online Meetings, the
   event editor has a **Zoom meeting** switch. It creates the meeting on Save and

@@ -3,6 +3,7 @@
 //! stay exactly what the page has always received.
 
 use super::frame::ThemeColors;
+use crate::desktop::steelbore::Tokens;
 
 /// The wrapper's stylesheet: the cards, their headers and chips, in the
 /// reader's grounds, foreground and accent. The marks and verdicts wear
@@ -26,6 +27,10 @@ pub(super) fn wrapper_css(
         success,
     } = colors;
     let ftype_css = ftype_css(scheme == "dark", error);
+    // Secondary text. The stock grounds keep the fade they always had.
+    let themed = crate::desktop::theme::tokens(scheme == "dark").map(Tokens::dim_opacity);
+    let dim = themed.unwrap_or("0.55");
+    let preview_dim = themed.unwrap_or("0.6");
     format!(
         "\
          :root{{color-scheme:{scheme};}}\
@@ -52,7 +57,7 @@ pub(super) fn wrapper_css(
          shows the preview under it, lined up with the sender's name\
          (16px padding, 26px circle, 8px gap). */\
          .hylki-msg.hylki-folded>.hylki-fbar{{display:-webkit-box;-webkit-box-orient:vertical;\
-         overflow:hidden;opacity:0.6;font-size:0.92em;line-height:1.35;overflow-wrap:anywhere;\
+         overflow:hidden;opacity:{preview_dim};font-size:0.92em;line-height:1.35;overflow-wrap:anywhere;\
          margin:-6px 0 12px;padding:0;padding-inline:50px 16px;position:relative;z-index:2;\
          cursor:pointer;user-select:none;}}\
          .hylki-msg.hylki-folded>:not(.hylki-fbar):not(.hylki-msg-hdr){{display:none;}}\
@@ -209,7 +214,7 @@ pub(super) fn wrapper_css(
          .hylki-attc svg,.hylki-attc svg *{{fill:currentColor;}}\
          {ftype_css}\
          .hylki-attn{{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;}}\
-         .hylki-attz{{opacity:0.55;white-space:nowrap;flex:none;}}\
+         .hylki-attz{{opacity:{dim};white-space:nowrap;flex:none;}}\
          .hylki-attsave{{display:inline-flex;align-items:center;padding:0 7px;}}\
          .hylki-attsave svg{{width:14px;height:14px;display:block;opacity:0.6;}}\
          .hylki-attsave:hover svg{{opacity:1;}}\
@@ -221,7 +226,7 @@ pub(super) fn wrapper_css(
          border-radius:9999px;white-space:nowrap;}}\
          .hylki-label{{max-width:16em;\
          overflow:hidden;text-overflow:ellipsis;}}\
-         .hylki-addr{{opacity:0.55;font-size:0.9em;flex:1 1 0;max-width:max-content;\
+         .hylki-addr{{opacity:{dim};font-size:0.9em;flex:1 1 0;max-width:max-content;\
          min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip;\
          position:relative;}}\
          /* The fade exists only while something actually collides with\
@@ -319,7 +324,7 @@ pub(super) fn wrapper_css(
          white-space:nowrap;text-decoration:underline;}}\
          body:not(.hylki-conv) .hylki-addr.clipped:hover::after{{\
          background:{chrome};}}\
-         .hylki-date{{opacity:0.55;font-size:0.85em;flex:none;white-space:nowrap;}}\
+         .hylki-date{{opacity:{dim};font-size:0.85em;flex:none;white-space:nowrap;}}\
          .hylki-read{{display:none;flex:none;align-self:center;margin-inline-end:-3px;}}\
          .hylki-read.asked,.hylki-read.read{{display:inline-flex;}}\
          .hylki-read svg{{width:1.05em;height:1.05em;display:block;}}\
@@ -406,7 +411,9 @@ pub(super) fn wrapper_css(
 fn ftype_css(dark: bool, error: &str) -> String {
     let mut css = format!(".hylki-attc.ftype-pdf svg{{color:{error};}}");
     for c in crate::ui::thumbnails::FTYPE_PALETTE {
-        let hex = if dark { c.dark } else { c.light };
+        let hex = c
+            .themed(dark)
+            .unwrap_or(if dark { c.dark } else { c.light });
         css.push_str(&format!(".hylki-attc.ftype-{} svg{{color:{hex};}}", c.kind));
     }
     css.push_str(".hylki-attc.ftype-image svg,.hylki-attc.ftype-generic svg{opacity:0.55;}");

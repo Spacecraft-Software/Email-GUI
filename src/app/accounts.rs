@@ -12,7 +12,6 @@ use super::demo::demo_mode;
 use super::folders::apply_folder_roles;
 use super::model::AppModel;
 use super::msg::AppMsg;
-use super::theme::{apply_app_theme, WIZARD_HOLDS_LIGHT};
 
 /// Whether saving `new` over `old` changes only what the app itself draws
 /// or puts in the composer: the signature, the color, emoji or picture, the
@@ -211,14 +210,6 @@ impl AppModel {
                 });
         welcome.widget().set_transient_for(Some(&self.window));
         welcome.widget().set_modal(true);
-        // Light only while it is up; the preference returns when it goes,
-        // however it goes (finished, closed, or replaced on a restart).
-        WIZARD_HOLDS_LIGHT.store(true, std::sync::atomic::Ordering::Relaxed);
-        apply_app_theme(self.app_theme);
-        welcome.widget().connect_unmap(|_| {
-            WIZARD_HOLDS_LIGHT.store(false, std::sync::atomic::Ordering::Relaxed);
-            apply_app_theme(config::load_privacy().app_theme);
-        });
         // On a true first run the main window stays hidden (see main.rs)
         // until the wizard finishes — or is dismissed.
         {

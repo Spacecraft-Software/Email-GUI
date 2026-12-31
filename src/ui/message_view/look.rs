@@ -12,8 +12,12 @@ use webkit6::prelude::WebViewExt;
 impl MessageView {
     /// The desktop accent color, as the document can use it. Read from the
     /// widget's style so it follows the user's choice; GNOME's own blue is the
-    /// fallback when the theme doesn't define it.
-    pub(super) fn accent_hex(&self) -> String {
+    /// fallback when the theme doesn't define it. A Steelbore palette gives the
+    /// accent that reads as text on a `dark` or light document.
+    pub(super) fn accent_hex(&self, dark: bool) -> String {
+        if let Some(theme) = crate::desktop::theme::tokens(dark) {
+            return theme.accent_text().to_string();
+        }
         #[allow(deprecated)]
         self.webview
             .style_context()

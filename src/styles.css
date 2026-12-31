@@ -168,8 +168,8 @@ headerbar.rail-header {
   min-width: 36px;
   min-height: 36px;
   border-radius: 18px;
-  background: linear-gradient(135deg, @accent_bg_color, shade(@accent_bg_color, 0.8));
-  color: #fff;
+  background: @accent_bg_color;
+  color: @accent_fg_color;
 }
 
 /* The On This Computer account's computer icon (#552), in the color that
@@ -214,7 +214,7 @@ button.flat.peek-sidebar-button:active {
 
 .account-avatar label {
   font-weight: 700;
-  color: #fff;
+  color: @accent_fg_color;
 }
 
 .account-name {
@@ -502,7 +502,7 @@ headerbar.account-rail-header .account-rail-head {
   padding: 1px 8px;
   border-radius: 9999px;
   background: alpha(currentColor, 0.1);
-  opacity: 0.6;
+  opacity: var(--dim-opacity);
 }
 
 /* The tile that marks an account by protocol when it has no provider's
@@ -522,29 +522,17 @@ headerbar.account-rail-header .account-rail-head {
   border-radius: 14px;
 }
 
-.protocol-pill.imap {
-  background-color: #005bff;
-  color: #ffffff;
-}
-
-.protocol-pill.pop3 {
-  background-color: #e7414a;
-  color: #ffffff;
-}
-
-.protocol-pill.jmap {
-  background-color: #c01c28;
-  color: #ffffff;
-}
-
+.protocol-pill.imap,
+.protocol-pill.pop3,
+.protocol-pill.jmap,
 .protocol-pill.webdav {
-  background-color: #0e7c86;
-  color: #ffffff;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
 }
 
 .protocol-pill.oauth {
-  background-color: #fec11e;
-  color: #241f31;
+  background-color: @success_bg_color;
+  color: @success_fg_color;
 }
 
 .account-source-badge.goa {
@@ -592,7 +580,7 @@ headerbar.account-rail-header .account-rail-head {
 /* A set star (reader toolbar, list palette, popout): the flagged state is
    color alone — the glyph stays the same as every other icon. */
 button.star-active {
-  color: #e5a50a;
+  color: @warning_color;
 }
 
 /* The account page's storage bar (#298): the accent until the mailbox is
@@ -652,7 +640,7 @@ flowbox.attach-flow > flowboxchild {
 }
 .drop-summary {
   font-weight: 700;
-  opacity: 0.65;
+  opacity: var(--dim-opacity);
 }
 .drop-zone {
   padding: 20px 16px;
@@ -678,7 +666,7 @@ flowbox.attach-flow > flowboxchild {
   font-weight: 800;
 }
 .drop-zone .drop-subtitle {
-  opacity: 0.65;
+  opacity: var(--dim-opacity);
   min-height: 4.2em;
 }
 .drop-layer.rows .drop-subtitle {
@@ -786,7 +774,7 @@ flowbox.attach-flow > flowboxchild {
 
 .account-email {
   font-size: 0.85em;
-  opacity: 0.6;
+  opacity: var(--dim-opacity);
 }
 
 .folder-row {
@@ -806,7 +794,7 @@ flowbox.attach-flow > flowboxchild {
 
 .add-folder-btn label,
 .add-folder-btn image {
-  opacity: 0.6;
+  opacity: var(--dim-opacity);
 }
 
 /* Pane header titles (Attachments, Contacts): bold, matching GNOME's
@@ -912,7 +900,7 @@ button.update-indicator:active {
 }
 .folders-toggle label {
   font-weight: 600;
-  opacity: 0.65;
+  opacity: var(--dim-opacity);
 }
 .folders-toggle image {
   opacity: 0.6;
@@ -1039,7 +1027,7 @@ button.update-indicator:active {
 }
 
 .list-count {
-  opacity: 0.5;
+  opacity: var(--dim-opacity);
   font-weight: 600;
 }
 
@@ -1308,7 +1296,7 @@ button.update-indicator:active {
    and grey when low. */
 .message-row.single-line .message-account {
   font-size: 0.82em;
-  opacity: 0.5;
+  opacity: var(--dim-opacity);
 }
 
 .message-row.single-line .message-date.overdue {
@@ -1338,7 +1326,7 @@ button.update-indicator:active {
 
 .list-headings .list-heading {
   font-size: 0.82em;
-  opacity: 0.6;
+  opacity: var(--dim-opacity);
 }
 
 /* A heading's resize handle: an accent line on the edge it drags, shown
@@ -1644,13 +1632,13 @@ button.update-indicator:active {
 }
 
 .message-preview {
-  opacity: 0.5;
+  opacity: var(--dim-opacity);
   font-size: 0.9em;
 }
 
 .message-date {
   font-size: 0.82em;
-  opacity: 0.5;
+  opacity: var(--dim-opacity);
 }
 
 /* Snoozed mail (#527): when it comes back, in the accent, where the date
@@ -1671,7 +1659,7 @@ button.update-indicator:active {
 }
 
 .star-icon {
-  color: #e5a50a;
+  color: @warning_color;
   opacity: 0.9;
 }
 
@@ -1789,12 +1777,12 @@ headerbar box.list-tools.compact button {
   min-width: 44px;
   min-height: 44px;
   border-radius: 22px;
-  background: linear-gradient(135deg, @accent_bg_color, shade(@accent_bg_color, 0.75));
+  background: @accent_bg_color;
 }
 
 .reader-avatar label {
   font-weight: 700;
-  color: #fff;
+  color: @accent_fg_color;
 }
 
 .reader-from-name {
@@ -1802,22 +1790,22 @@ headerbar box.list-tools.compact button {
 }
 
 .reader-from-addr {
-  opacity: 0.55;
+  opacity: var(--dim-opacity);
   font-size: 0.9em;
 }
 
 .reader-date {
-  opacity: 0.55;
+  opacity: var(--dim-opacity);
   font-size: 0.9em;
 }
 
 .reader-to {
-  opacity: 0.55;
+  opacity: var(--dim-opacity);
   font-size: 0.9em;
 }
 
 .reader-cc {
-  opacity: 0.55;
+  opacity: var(--dim-opacity);
   font-size: 0.9em;
 }
 
@@ -1829,16 +1817,15 @@ headerbar box.list-tools.compact button {
 
 /* ---- Notifications ---- */
 
-/* The bar is always the same blue, whatever the accent color; errors and
-   the offline line turn it amber. */
+/* Errors and the offline line turn the bar the warning color. */
 .notify-area {
-  background-color: #3383e0;
-  color: #ffffff;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
 }
 
 .notify-area.error {
-  background-color: #ffca28;
-  color: rgba(0, 0, 0, 0.85);
+  background-color: @warning_bg_color;
+  color: @warning_fg_color;
 }
 
 .notify-bar {
@@ -1856,12 +1843,11 @@ headerbar box.list-tools.compact button {
   padding: 14px 12px 4px 12px;
 }
 
-/* Toast-like cards floating on the colored bar. Fixed amber with dark text
-   (no light/dark switch); slightly deeper than the bar behind for separation. */
+/* Toast-like cards floating on the colored bar, edged for separation. */
 .toast-card {
-  background-color: #ffca28;
-  color: rgba(0, 0, 0, 0.85);
-  border: 1px solid rgba(0, 0, 0, 0.25);
+  background-color: @warning_bg_color;
+  color: @warning_fg_color;
+  border: 1px solid @warning_fg_color;
   border-radius: 12px;
   padding: 10px 8px 10px 14px;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
@@ -1871,17 +1857,22 @@ headerbar box.list-tools.compact button {
 }
 
 .toast-card label {
-  color: rgba(0, 0, 0, 0.85);
+  color: @warning_fg_color;
 }
 
 .toast-card-icon {
-  color: rgba(0, 0, 0, 0.75);
+  color: @warning_fg_color;
   margin-top: 2px;
 }
 
-/* Header notification icon turns yellow while there are errors to see. */
+/* Header notification icon turns the warning color while there are errors to see. */
 .attention-icon {
-  color: #ffca28;
+  color: @warning_color;
+}
+
+/* The Refresh button while offline (#442). */
+.refresh-offline {
+  color: @warning_color;
 }
 
 /* Count pill in the header button. */
@@ -1937,9 +1928,7 @@ headerbar box.list-tools.compact button {
 }
 
 .remote-alert image {
-  /* Amber, deepened to orange on light mode by the scheme-dependent provider
-     (`install_scheme_css`) — amber alone washes out on a light ground. */
-  color: #ffca28;
+  color: @warning_color;
   /* A step up from the 16px default, matching the taller bar. */
   -gtk-icon-size: 18px;
 }
@@ -1955,8 +1944,8 @@ headerbar box.list-tools.compact button {
 /* A failed or suspicious sender gets the loudest treatment in the reader — red,
    full width, above everything else. It has to survive being glanced past. */
 .spoof-alert {
-  background-color: #c01c28;
-  color: #ffffff;
+  background-color: @error_bg_color;
+  color: @error_fg_color;
   padding: 8px 10px 8px 14px;
 }
 .spoof-alert:dir(rtl) {
@@ -1964,7 +1953,7 @@ headerbar box.list-tools.compact button {
 }
 
 .spoof-alert image {
-  color: #ffffff;
+  color: @error_fg_color;
 }
 
 /* Sender-check badge in the reader toolbar: an icon button like its neighbours,
@@ -1998,8 +1987,8 @@ headerbar box.list-tools.compact button {
 /* Link destination plaque, bottom-left of the message body — the same idea as a
    browser's status bubble, so a link's real target is visible before clicking. */
 .link-preview {
-  background-color: rgba(0, 0, 0, 0.82);
-  color: #ffffff;
+  background-color: @popover_bg_color;
+  color: @popover_fg_color;
   padding: 3px 10px;
   border-radius: 6px 6px 0 0;
   font-size: 0.85em;
@@ -2486,38 +2475,25 @@ pdfpages {
 
 /* ---- First-run welcome wizard (welcome.rs) ---- */
 
-/* The window is the brand blue, the website hero's own #005bff; every page
-   floats on it and the text on the ground is white. The wizard is always
-   light (app.rs holds the scheme while it is open). */
-window.welcome-window,
-.welcome-window > * {
-  background-color: #005bff;
-}
+/* Every page floats on the window's own ground. */
 .welcome-window headerbar {
   background: transparent;
   box-shadow: none;
   border: none;
-  color: #ffffff;
 }
 
 .welcome-title {
   font-size: 1.7em;
   font-weight: 800;
-  color: #ffffff;
 }
 
 .welcome-tagline {
   font-size: 1.02em;
-  color: alpha(#ffffff, 0.85);
-}
-.welcome-tagline link {
-  color: #ffffff;
 }
 
 .welcome-section {
   font-weight: 700;
   font-size: 0.9em;
-  color: alpha(#ffffff, 0.8);
 }
 .welcome-section:dir(ltr) {
   margin-left: 6px;
@@ -2526,7 +2502,7 @@ window.welcome-window,
   margin-right: 6px;
 }
 
-/* Content cards: the theme's card surface, lifted off the blue. */
+/* Content cards: the theme's card surface, lifted off the ground. */
 .welcome-card {
   border-radius: 14px;
   background-color: @card_bg_color;
@@ -2539,73 +2515,29 @@ window.welcome-window,
   font-weight: 700;
 }
 
-/* Wizard action buttons are the icon's amber with dark brown lettering,
-   like the website's primary buttons on the same blue. */
-.welcome-window button.suggested-action {
-  background-color: #fec11e;
-  color: #3a2b00;
-}
-.welcome-window button.suggested-action:hover {
-  background-color: shade(#fec11e, 1.06);
-}
-.welcome-window button.suggested-action:active {
-  background-color: shade(#fec11e, 0.92);
-}
-
-/* The language picker sits on the ground: a white wash, white text. Only
-   the button, so the popover list keeps the theme's colors. */
-.welcome-window dropdown > button {
-  background-color: alpha(#ffffff, 0.16);
-  color: #ffffff;
-}
-.welcome-window dropdown > button:hover {
-  background-color: alpha(#ffffff, 0.24);
-}
-
 .welcome-hint {
   font-size: 0.9em;
-  color: alpha(#ffffff, 0.8);
 }
-/* The theme's red and green are lost on the blue: lighter tints of them. */
 .welcome-hint.error {
-  color: #ffc4c4;
+  color: @error_color;
   font-weight: 600;
 }
 .welcome-hint.success {
-  color: #bdf5d2;
+  color: @success_color;
   font-weight: 600;
 }
-.welcome-window spinner {
-  color: #ffffff;
-}
-
 .welcome-added {
   font-weight: 700;
-  color: #ffffff;
 }
 
 .welcome-check {
-  color: #ffffff;
+  color: @success_color;
 }
 
-/* Secondary wizard buttons: the language picker's white wash, so they read
-   as buttons on the blue without competing with the amber ones. */
 .welcome-window button.welcome-secondary {
   padding: 8px 20px;
   min-height: 0;
   font-weight: 600;
-  background-color: alpha(#ffffff, 0.16);
-  color: #ffffff;
-}
-.welcome-window button.welcome-secondary:hover {
-  background-color: alpha(#ffffff, 0.24);
-}
-.welcome-window button.welcome-secondary:active {
-  background-color: alpha(#ffffff, 0.32);
-}
-
-.welcome-window carouselindicatordots {
-  color: #ffffff;
 }
 
 /* ---- App icon gallery (icon_picker.rs): Settings + wizard ---- */
@@ -2651,42 +2583,41 @@ window.welcome-window,
     linear-gradient(to left, @card_bg_color, alpha(@card_bg_color, 0)),
     linear-gradient(to left, @window_bg_color, alpha(@window_bg_color, 0));
 }
-/* In the wizard the selection ring wears the wordmark blue. */
 .welcome-window .icon-gallery flowboxchild:hover {
   background-color: alpha(@window_fg_color, 0.06);
 }
 .welcome-window .icon-gallery flowboxchild:selected {
   background-color: alpha(@window_fg_color, 0.08);
-  box-shadow: inset 0 0 0 2px #006dff;
+  box-shadow: inset 0 0 0 2px @accent_bg_color;
 }
 .welcome-window .icon-gallery-label {
   color: alpha(@window_fg_color, 0.75);
 }
 
-/* ---- Console mode (notifications.rs): dracula on an old tube ---- */
+/* ---- Console mode (notifications.rs): an old tube ---- */
 
 /* The bar fades between its normal colors and the terminal's. */
 .notify-area {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 .notify-area.console-on {
-  background-color: #282a36;
-  color: #f8f8f2;
+  background-color: @view_bg_color;
+  color: @view_fg_color;
 }
 .notify-area.console-on .notify-bar {
-  color: #f8f8f2;
+  color: @view_fg_color;
 }
 
 textview.console-view,
 textview.console-view text {
-  background-color: #282a36;
-  color: #f8f8f2;
+  background-color: @view_bg_color;
+  color: @view_fg_color;
   font-family: "Source Code Pro", "JetBrains Mono", "DejaVu Sans Mono", monospace;
   font-size: 0.82em;
 }
 textview.console-view text selection {
-  background-color: #44475a;
-  color: #f8f8f2;
+  background-color: @accent_bg_color;
+  color: @accent_fg_color;
 }
 
 /* Scanlines: thin dark lines every few pixels, CSS-only. */
@@ -2702,11 +2633,11 @@ textview.console-view text selection {
 
 /* Console resize grip: a slim rail with a pill handle. */
 .console-grip {
-  background-color: #21222c;
+  background-color: @headerbar_bg_color;
   min-height: 10px;
 }
 .console-grip-bar {
-  background-color: #44475a;
+  background-color: alpha(@headerbar_fg_color, 0.5);
   min-width: 36px;
   min-height: 4px;
   border-radius: 2px;
@@ -3004,7 +2935,7 @@ calendar.flat-calendar > grid > label.day-name {
   margin-bottom: 4px;
   font-size: 0.8em;
   font-weight: bold;
-  opacity: 0.55;
+  opacity: var(--dim-opacity);
 }
 /* Each day is a fixed box centered in its column (ui/flat_calendar.rs), with its
    circle drawn as a gradient rather than a rounded background. GtkLabel
@@ -3344,8 +3275,8 @@ window.code-toast-window {
   background: rgba(0, 0, 0, 0.01);
 }
 .code-toast {
-  background: #505053;
-  color: white;
+  background: @popover_bg_color;
+  color: @popover_fg_color;
   box-shadow: 0 1px 3px 1px rgba(0, 0, 6, 0.07), 0 2px 6px 2px rgba(0, 0, 6, 0.03);
   margin: 12px;
   border-radius: 150px;
@@ -3367,5 +3298,5 @@ window.code-toast-window {
   margin-right: 6px;
 }
 .code-toast > button {
-  color: white;
+  color: @popover_fg_color;
 }

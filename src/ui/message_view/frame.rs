@@ -23,6 +23,11 @@ pub(crate) fn theme_grounds_for(
     widget: &impl IsA<gtk::Widget>,
     dark: bool,
 ) -> (String, String, String) {
+    // A Steelbore palette answers for either scheme, in its own colors.
+    if let Some(theme) = crate::desktop::theme::tokens(dark) {
+        let (ground, page) = (theme.background, theme.surface_alt);
+        return (ground.to_string(), page.to_string(), ground.to_string());
+    }
     let style = widget.style_context();
     if dark == adw::StyleManager::default().is_dark() {
         if let Some(c) = style.lookup_color("view_bg_color") {
@@ -100,6 +105,14 @@ impl ThemeColors {
 /// can be read from the theme.
 #[allow(deprecated)] // lookup_color: named theme colors have no successor yet
 pub(crate) fn theme_colors_for(widget: &impl IsA<gtk::Widget>, dark: bool) -> ThemeColors {
+    if let Some(theme) = crate::desktop::theme::tokens(dark) {
+        return ThemeColors {
+            fg: theme.foreground.into(),
+            error: theme.error.into(),
+            warning: theme.warning.into(),
+            success: theme.success.into(),
+        };
+    }
     let mut colors = ThemeColors::stock(dark);
     if dark == adw::StyleManager::default().is_dark() {
         let style = widget.style_context();

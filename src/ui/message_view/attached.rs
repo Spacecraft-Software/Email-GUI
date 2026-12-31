@@ -330,7 +330,7 @@ impl MessageView {
 
     /// Each card's attached messages, rendered, for the document builder.
     pub(super) fn attached_html(&self, dark: bool) -> std::collections::HashMap<Key, String> {
-        let accent = self.accent_hex();
+        let accent = self.accent_hex(dark);
         let keys: Vec<Key> = self.thread.iter().map(|m| (m.account_id, m.id)).collect();
         let mut left = open_count(
             keys.iter()

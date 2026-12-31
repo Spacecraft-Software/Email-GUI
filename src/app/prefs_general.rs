@@ -11,7 +11,6 @@ use crate::ui::preferences::PrefOutput;
 
 use super::attachments::prune_downloads;
 use super::model::AppModel;
-use super::theme::{apply_app_theme, refresh_scheme_css};
 use crate::desktop::icon_theme::apply_icon_theme;
 
 impl AppModel {
@@ -34,7 +33,7 @@ impl AppModel {
             PrefOutput::SetAppTheme(theme) => {
                 if self.app_theme != theme {
                     self.app_theme = theme;
-                    apply_app_theme(theme);
+                    crate::desktop::theme::set_style(theme);
                     self.save_settings();
                 }
             }
@@ -50,13 +49,9 @@ impl AppModel {
             PrefOutput::SetTheme(id) => {
                 if self.theme != id {
                     self.theme = id.clone();
-                    // Repaints the chrome and tells the reader and any open
-                    // composer to re-ground their documents. The colors the
-                    // scheme-dependent CSS reads back are taken a main-loop
-                    // pass later, as they are on a light/dark flip, so the
-                    // lookups answer for the palette that just landed.
+                    // Repaints the chrome and tells the scheme-dependent CSS,
+                    // the reader and any open composer.
                     crate::desktop::theme::set(&id);
-                    gtk::glib::idle_add_local_once(refresh_scheme_css);
                     self.save_settings();
                 }
             }
