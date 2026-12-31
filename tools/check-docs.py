@@ -36,6 +36,9 @@ TOP_LEVEL_MD = {
     "AGENTS.md",  # the agent context file (Steelbore Standard §5.7)
 }
 
+# The files every Spacecraft Software project has at its top level.
+TOP_LEVEL_MD |= {"NOTICE.md", "CREDITS.md", "CONTRIBUTING.md"}
+
 # The files whose Vireo/Veem mentions are history rather than staleness.
 OLD_NAME_OK = {"CHANGELOG.md", "RELEASE_NOTES.md"}
 

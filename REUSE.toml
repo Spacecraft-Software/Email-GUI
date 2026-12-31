@@ -1,0 +1,220 @@
+# SPDX-FileCopyrightText: 2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+version = 1
+
+SPDX-PackageName = "Email-GUI"
+SPDX-PackageSupplier = "Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
+SPDX-PackageDownloadLocation = "https://github.com/Spacecraft-Software/Email-GUI"
+
+# Where several entries match a file, the last one applies. docs/LICENSE.md says the same
+# in prose.
+
+# Hylki's files and the changes made here share one license. This table covers them instead of
+# a header in each file, because a header would conflict with every fix taken from upstream.
+[[annotations]]
+path = "**"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2026 Hyprlab and the Hylki contributors",
+  "2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Written here.
+[[annotations]]
+path = [
+  "NOTICE.md",
+  "CREDITS.md",
+  "CONTRIBUTING.md",
+  "AGENTS.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# The software catalog entry states this license for itself.
+[[annotations]]
+path = "data/co.hyprlab.Hylki.metainfo.xml"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Hyprlab and the Hylki contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Hylki code with parts adapted from Vericode for Thunderbird.
+[[annotations]]
+path = "src/mail/verification_code.rs"
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2026 Hyprlab and the Hylki contributors",
+  "2025 shiquda",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND MIT"
+
+# Noto Emoji.
+[[annotations]]
+path = [
+  "data/fonts/NotoEmoji-Regular.ttf",
+  "data/fonts/NotoEmoji-OFL.txt",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2013 Google LLC"
+SPDX-License-Identifier = "OFL-1.1"
+
+# GNOME Settings' alert sounds.
+[[annotations]]
+path = "data/sounds/*.ogg"
+precedence = "closest"
+SPDX-FileCopyrightText = "The GNOME Settings contributors"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+
+# Sender logos. The licenses are those of the collections; the marks stay their owners'.
+[[annotations]]
+path = "data/logos/gilbarbara/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "Gil Barbara and the gilbarbara/logos contributors"
+SPDX-License-Identifier = "MIT"
+
+# Simple Icons.
+[[annotations]]
+path = "data/logos/simple/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "The Simple Icons contributors"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Marks of the mail and storage services.
+[[annotations]]
+path = [
+  "data/brands/*.png",
+  "data/brands/src/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "The owners of the marks, listed in data/brands/README.md"
+SPDX-License-Identifier = "LicenseRef-Trademark"
+
+# Symbolic icons: the Adwaita icon theme, except those listed after this entry.
+[[annotations]]
+path = "resources/icons/scalable/actions/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "The GNOME Project"
+SPDX-License-Identifier = "LGPL-3.0-only OR CC-BY-SA-3.0"
+
+# Icons built into libadwaita.
+[[annotations]]
+path = "resources/icons/scalable/actions/adw-*"
+precedence = "closest"
+SPDX-FileCopyrightText = "The libadwaita contributors"
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+# Icons built into GTK.
+[[annotations]]
+path = [
+  "resources/icons/scalable/actions/caps-lock-symbolic.svg",
+  "resources/icons/scalable/actions/emblem-important-symbolic.svg",
+  "resources/icons/scalable/actions/emblem-system-symbolic.svg",
+  "resources/icons/scalable/actions/folder-projects-symbolic.svg",
+  "resources/icons/scalable/actions/function-linear-symbolic.svg",
+  "resources/icons/scalable/actions/gesture-*-symbolic.svg",
+  "resources/icons/scalable/actions/info-outline-symbolic.svg",
+  "resources/icons/scalable/actions/orientation-portrait-symbolic.svg",
+  "resources/icons/scalable/actions/orientation-portrait-inverse-symbolic.svg",
+  "resources/icons/scalable/actions/process-working-symbolic.svg",
+  "resources/icons/scalable/actions/switch-off-symbolic.svg",
+  "resources/icons/scalable/actions/switch-on-symbolic.svg",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "The GTK contributors"
+SPDX-License-Identifier = "LGPL-2.1-or-later"
+
+# Hylki's own icons, copied from data/icons/hicolor/symbolic/actions.
+[[annotations]]
+path = [
+  "resources/icons/scalable/actions/arrow-into-box-symbolic.svg",
+  "resources/icons/scalable/actions/arrows-circle-rotated-symbolic.svg",
+  "resources/icons/scalable/actions/chat-bubbles-text-symbolic.svg",
+  "resources/icons/scalable/actions/cloud-symbolic.svg",
+  "resources/icons/scalable/actions/code-symbolic.svg",
+  "resources/icons/scalable/actions/eye-open-negative-filled-symbolic.svg",
+  "resources/icons/scalable/actions/filter-symbolic.svg",
+  "resources/icons/scalable/actions/format-quote-symbolic.svg",
+  "resources/icons/scalable/actions/glasses-symbolic.svg",
+  "resources/icons/scalable/actions/highlights-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-importance-low-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-mail-read-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-merge-field-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-non-starred-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-open-menu-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-read-receipt-symbolic.svg",
+  "resources/icons/scalable/actions/hylki-tasks-symbolic.svg",
+  "resources/icons/scalable/actions/layers-symbolic.svg",
+  "resources/icons/scalable/actions/loupe-with-arrow-symbolic.svg",
+  "resources/icons/scalable/actions/markdown-symbolic.svg",
+  "resources/icons/scalable/actions/open-book-symbolic.svg",
+  "resources/icons/scalable/actions/signature-symbolic.svg",
+  "resources/icons/scalable/actions/tag-outline-symbolic.svg",
+  "resources/icons/scalable/actions/tag-symbolic.svg",
+  "resources/icons/scalable/actions/translate-symbolic.svg",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Hyprlab and the Hylki contributors"
+SPDX-License-Identifier = "AGPL-3.0-or-later"
+
+# Icons released under CC0, as the file itself or CHANGELOG.md says, wherever they were copied from.
+[[annotations]]
+path = [
+  "data/icons/hicolor/symbolic/actions/mail-archive-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/mail-inbox-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/puzzle-piece-symbolic.svg",
+  "data/icons/hicolor/symbolic/actions/verified-checkmark-symbolic.svg",
+  "resources/icons/scalable/actions/adw-adaptive-preview-symbolic.svg",
+  "resources/icons/scalable/actions/adw-application-exit-symbolic.svg",
+  "resources/icons/scalable/actions/adw-avatar-default-symbolic.svg",
+  "resources/icons/scalable/actions/adw-entry-apply-symbolic.svg",
+  "resources/icons/scalable/actions/adw-entry-edit-symbolic.svg",
+  "resources/icons/scalable/actions/adw-expander-arrow-symbolic.svg",
+  "resources/icons/scalable/actions/adw-external-link-symbolic.svg",
+  "resources/icons/scalable/actions/adw-mail-send-symbolic.svg",
+  "resources/icons/scalable/actions/adw-rotate-acw-symbolic.svg",
+  "resources/icons/scalable/actions/adw-rotate-cw-symbolic.svg",
+  "resources/icons/scalable/actions/adw-screenshot-symbolic.svg",
+  "resources/icons/scalable/actions/adw-sidebar-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-counter-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-icon-missing-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-new-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-overflow-symbolic.svg",
+  "resources/icons/scalable/actions/adw-tab-unpin-symbolic.svg",
+  "resources/icons/scalable/actions/caps-lock-symbolic.svg",
+  "resources/icons/scalable/actions/function-linear-symbolic.svg",
+  "resources/icons/scalable/actions/info-outline-symbolic.svg",
+  "resources/icons/scalable/actions/mail-archive-symbolic.svg",
+  "resources/icons/scalable/actions/mail-inbox-symbolic.svg",
+  "resources/icons/scalable/actions/orientation-portrait-inverse-symbolic.svg",
+  "resources/icons/scalable/actions/orientation-portrait-symbolic.svg",
+  "resources/icons/scalable/actions/process-working-symbolic.svg",
+  "resources/icons/scalable/actions/puzzle-piece-symbolic.svg",
+  "resources/icons/scalable/actions/switch-off-symbolic.svg",
+  "resources/icons/scalable/actions/switch-on-symbolic.svg",
+  "resources/icons/scalable/actions/verified-checkmark-symbolic.svg",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Jakub Steiner and the GNOME Design Team"
+SPDX-License-Identifier = "CC0-1.0"
+
+# Hylki's app icon, drawn on GNOME's icon template, which the file credits.
+[[annotations]]
+path = [
+  "data/icons/src/default.svg",
+  "data/icons/hicolor/scalable/apps/co.hyprlab.Hylki.svg",
+  "resources/icons/scalable/apps/co.hyprlab.Hylki.svg",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2026 Hyprlab and the Hylki contributors",
+  "The GNOME Design Team",
+]
+SPDX-License-Identifier = "AGPL-3.0-or-later AND CC-BY-SA-4.0"
+
+# GTK's Wayland protocol description.
+[[annotations]]
+path = "resources/protocols/gtk-shell.xml"
+precedence = "closest"
+SPDX-FileCopyrightText = "The GTK contributors"
+SPDX-License-Identifier = "LGPL-2.1-or-later"

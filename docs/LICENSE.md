@@ -7,6 +7,26 @@ v3.0 or later** ([AGPL-3.0-or-later](../LICENSE)). The full text is in
 Contributions ship under the same licence; there is no CLA
 ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
+Email-GUI is a hard fork of Hylki under the same license. [REUSE.toml](../REUSE.toml)
+records the license of every file, and the texts are in `LICENSES/`.
+
+## Icons
+
+The symbolic icons in `resources/icons/` are bundled unmodified, except Hylki's own:
+
+- most come from the [Adwaita icon theme](https://gitlab.gnome.org/GNOME/adwaita-icon-theme),
+  under the LGPL 3.0 or, at your option, CC BY-SA 3.0;
+- those named `adw-*` come from [libadwaita](https://gitlab.gnome.org/GNOME/libadwaita), and a
+  few others from [GTK](https://gitlab.gnome.org/GNOME/gtk), both LGPL-2.1-or-later;
+- `mail-inbox`, `mail-archive`, `verified-checkmark` and `puzzle-piece` come from GNOME's
+  [icon-development-kit](https://gitlab.gnome.org/Teams/Design/icon-development-kit), under CC0;
+- a file that names CC0 as its own license is recorded that way, whichever project it came with;
+- the rest are recorded as Hylki's own, for want of another source.
+
+The app icon was drawn on GNOME's icon template (CC BY-SA 4.0).
+
+`resources/protocols/gtk-shell.xml` also comes from GTK.
+
 ## Trademarks
 
 The Nextcloud, ownCloud, OpenCloud, OneDrive, Dropbox and Seafile marks shown

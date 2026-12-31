@@ -136,4 +136,14 @@ Hylki is free software, licensed under the **GNU Affero General Public License
 v3.0 or later** ([AGPL-3.0-or-later](LICENSE)). The third-party marks, logos
 and themes it bundles are listed in [docs/LICENSE.md](docs/LICENSE.md).
 
-© 2026 Hyprlab
+© 2026 Hyprlab, and Mohamed Hammad for the changes made in this fork
+
+## Project posture
+
+Email-GUI is a personal hobby project of Spacecraft Software, a hard fork of
+[Hylki](https://github.com/hyprlab/hylki). It comes with no warranty and no promise of support; see
+[NOTICE.md](NOTICE.md). Suggestions and contributions are welcome, at the maintainer's discretion
+([CONTRIBUTING.md](CONTRIBUTING.md)). It is built on other people's work, named in
+[CREDITS.md](CREDITS.md).
+
+Maintained by Mohamed Hammad <Mohamed.Hammad@SpacecraftSoftware.org>.
